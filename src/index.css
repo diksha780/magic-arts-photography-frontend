@@ -1,0 +1,335 @@
+/* ========================
+   MAGIC ARTS - GLOBAL CSS
+======================== */
+
+:root {
+  --bg: #F7F5F1;
+  --heading: #100f17;
+  --subtext: #7d7d84;
+  --hero-text: #111111;
+  --link: #100F17;
+  --link-sub: #7d7d84;
+  --btn-bg: #C69EF0;
+  --btn-hover: #b082e8;
+  --footer-bg: #1C1C1C;
+  --footer-text: #ffffff;
+  --footer-links: #D1D3D5;
+  --white: #ffffff;
+  --border: #e8e4dc;
+  --card-bg: #ffffff;
+  --shadow: 0 4px 30px rgba(16, 15, 23, 0.08);
+  --shadow-hover: 0 12px 48px rgba(16, 15, 23, 0.16);
+  --radius: 12px;
+  --radius-sm: 6px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Jost', sans-serif;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--heading);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+a:hover {
+  color: var(--btn-bg);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  color: var(--heading);
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+p {
+  color: var(--subtext);
+  font-weight: 300;
+}
+
+button {
+  cursor: pointer;
+  font-family: var(--font-body);
+  border: none;
+  outline: none;
+}
+
+/* ========================
+   UTILITY CLASSES
+======================== */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-padding {
+  padding: 96px 0;
+}
+
+.section-label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--subtext);
+  display: block;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 600;
+  color: var(--heading);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.section-desc {
+  font-size: 16px;
+  color: var(--subtext);
+  max-width: 560px;
+  font-weight: 300;
+  line-height: 1.8;
+}
+
+/* ========================
+   BUTTONS
+======================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--btn-bg);
+  color: var(--heading);
+  padding: 14px 32px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  transition: var(--transition);
+  border: 2px solid transparent;
+}
+
+.btn-primary:hover {
+  background: var(--btn-hover);
+  color: var(--heading);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(198, 158, 240, 0.4);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: transparent;
+  color: var(--heading);
+  padding: 13px 32px;
+  border-radius: 50px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border: 1.5px solid var(--heading);
+  transition: var(--transition);
+}
+
+.btn-outline:hover {
+  background: var(--heading);
+  color: var(--white);
+  transform: translateY(-2px);
+}
+
+/* ========================
+   SCROLLBAR
+======================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--btn-bg);
+  border-radius: 3px;
+}
+
+/* ========================
+   LOADING SKELETON
+======================== */
+.skeleton {
+  background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ========================
+   FADE IN ANIMATION
+======================== */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease forwards;
+}
+
+/* ========================
+   PHOTO GRID LAZY LOADING
+======================== */
+.lazy-img {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.lazy-img.loaded {
+  opacity: 1;
+}
+
+/* ========================
+   RESPONSIVE
+======================== */
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 60px 0;
+  }
+  .container {
+    padding: 0 16px;
+  }
+}
+
+.section-tag {
+  display: flex;
+  align-items: center;   /* important */
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.section-tag::before,
+.section-tag::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background-color: #e5e5e5;
+  max-width: 60px;
+  position: relative;
+  top: 0; /* reset */
+}
+.section-tag::before,
+.section-tag::after {
+  top: -5px; /* try 1px or 2px depending on font */
+}
+
+
+
+/* portfolio category instagallery start */
+   
+ 
+ 
+/* portfolio category instagallery end */
+
+
+
+/* client album insta gallery start */
+ @media (max-width: 600px) { .client-photo-cols { columns: 1 !important; } }
+
+  /* ADD THESE: */
+  .album-grid-desktop { display: block; }
+  .album-grid-mobile  { display: none; }
+  @media (max-width: 768px) {
+    .album-grid-desktop { display: none !important; }
+    .album-grid-mobile  { display: grid !important; }
+  }
+/* client album insta gallery end */
+
+
+
+/* YARL lightbox fix — allow portal footer buttons to receive clicks */
+.yarl__root {
+  pointer-events: none !important;
+}
+.yarl__container,
+.yarl__slide,
+.yarl__slide_image,
+.yarl__navigation_prev,
+.yarl__navigation_next,
+.yarl__toolbar,
+.yarl__button {
+  pointer-events: auto !important;
+}
+/* Testimonials: scoped Google-inspired cards; existing data stays unchanged. */
+.magic-reviews-section { background: #fff; }
+.magic-reviews-layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 28px; align-items: center; font-family: Arial, sans-serif; color: #202124; }
+.magic-reviews-outlet { padding: 16px 0; }
+.magic-reviews-business { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+.magic-reviews-logo { width: 64px; height: 64px; object-fit: contain; border-radius: 4px; flex-shrink: 0; }
+.magic-reviews-business h3 { font-family: Arial, sans-serif; font-size: 20px; font-weight: 600; margin-bottom: 8px; color: #202124; }
+.magic-reviews-google { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #3c4043; }
+.magic-reviews-google:hover { color: #1a73e8; }
+.magic-reviews-write { display: inline-flex; align-items: center; justify-content: center; padding: 10px 22px; border: 1px solid #80868b; border-radius: 5px; font-size: 15px; font-weight: 600; background: #fff; color: #202124; }
+.magic-reviews-write:hover { background: #f1f3f4; border-color: #1a73e8; color: #1a73e8; }
+.magic-reviews-note { font-size: 12px; line-height: 1.5; font-weight: 400; color: #70757a; margin-top: 12px; }
+.magic-reviews-content { min-width: 0; }
+.magic-reviews-source { font-size: 12px; font-weight: 400; color: #70757a; margin-bottom: 10px; }
+.magic-reviews-cards { display: flex; align-items: stretch; gap: 18px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 12px; scrollbar-width: thin; scrollbar-color: #dadce0 transparent; }
+.magic-review-card { flex: 0 0 calc((100% - 36px) / 3); min-width: 265px; background: #f5f5f5; border-radius: 12px; padding: 28px 24px; scroll-snap-align: start; }
+.magic-review-header { display: flex; align-items: center; gap: 12px; }
+.magic-review-avatar { flex-shrink: 0; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: #6267bd; color: #fff; font-size: 24px; font-weight: 400; }
+.magic-review-avatar-1 { background: #ed5b27; }
+.magic-review-avatar-2 { background: #428577; }
+.magic-review-avatar-3 { background: #a64d79; }
+.magic-review-person { min-width: 0; }
+.magic-review-person h3 { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.4; font-weight: 600; color: #202124; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.magic-review-person p { font-size: 13px; font-weight: 400; line-height: 1.5; color: #70757a; margin-top: 2px; }
+.magic-review-stars { color: #fbbc04; font-size: 24px; letter-spacing: 1px; line-height: 1.2; text-align: center; margin: 20px 0 14px; }
+.magic-review-text { font-family: Arial, sans-serif; font-size: 16px; line-height: 1.65; font-weight: 400; color: #202124; text-align: center; overflow-wrap: anywhere; }
+.magic-reviews-layout a:focus-visible, .magic-reviews-cards:focus-visible { outline: 3px solid #1a73e8; outline-offset: 4px; }
+@media (max-width: 1024px) {
+  .magic-reviews-layout { grid-template-columns: 230px minmax(0, 1fr); gap: 20px; }
+  .magic-review-card { flex-basis: calc((100% - 18px) / 2); }
+}
+@media (max-width: 700px) {
+  .magic-reviews-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .magic-reviews-outlet { text-align: center; padding: 0; }
+  .magic-reviews-business { justify-content: center; text-align: left; }
+  .magic-review-card { flex-basis: 85%; min-width: 0; padding: 24px 20px; }
+}
